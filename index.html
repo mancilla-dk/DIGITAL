@@ -6,7 +6,8 @@
     <title>Creador de Invitaciones Pro</title>
         <meta property="og:title" content="¡Estás Invitado! Abre para ver los detalles.">
     <meta property="og:description" content="Nos encantaría contar con tu presencia en este día tan especial. Haz clic aquí para confirmar tu asistencia y ver toda la información del evento.">
-    <meta property="og:image" content="https://images.unsplash.com/photo-1607151048600-47bf1b2df2b7?q=80&w=600&auto=format&fit=crop">
+        <meta property="og:image" content="https://i.ibb.co/0jtNSwxF/1775419033436.png">
+
     <meta property="og:type" content="website">
     <meta property="og:image:width" content="600">
     <meta property="og:image:height" content="400">
@@ -311,9 +312,8 @@
         .xv-reveal { opacity: 0; transform: translateY(50px); transition: all 1.2s cubic-bezier(0.25, 1, 0.5, 1); }
         .xv-reveal.visible { opacity: 1; transform: translateY(0); }
         
-        .envelope-overlay { background: #fdfdfd !important; z-index: 9999 !important; display: flex; justify-content: center; align-items: center; }
-        .envelope-overlay::before { content: ''; position: absolute; top: 0; left: 0; right: 0; border-style: solid; border-width: 45vh 50vw 0 50vw; border-color: #ffffff transparent transparent transparent; z-index: 1; filter: drop-shadow(0 8px 8px rgba(0,0,0,0.15)); pointer-events: none; }
-        .envelope-overlay::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; border-style: solid; border-width: 0 50vw 55vh 50vw; border-color: transparent transparent #fafafa transparent; z-index: 0; pointer-events: none;}
+                .envelope-overlay { background: url('https://i.ibb.co/xtYbh8tZ/Picsart-26-04-05-14-05-36-128.jpg') center/cover no-repeat !important; z-index: 9999 !important; display: flex; justify-content: center; align-items: center; }
+
         .xv-wax-seal { width: 110px; height: 110px; background: radial-gradient(circle at 30% 30%, #e8b5b5, #d28c8c); border-radius: 50%; display: flex; justify-content: center; align-items: center; font-family: 'Great Vibes', cursive; font-size: 2.5rem; color: white; box-shadow: 0 5px 15px rgba(0,0,0,0.3), inset 0 -4px 8px rgba(0,0,0,0.1), inset 0 4px 8px rgba(255,255,255,0.3); cursor: pointer; animation: pulseImg 2s infinite; text-shadow: 1px 1px 2px rgba(0,0,0,0.2); z-index: 5; position: relative; letter-spacing: 2px;}
         
                 .xv-section { width: 100%; max-width: 1080px; margin: 0 auto; aspect-ratio: 9/16; min-height: 100vh; text-align: center; padding: 60px 20px; position: relative; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; align-items: center; overflow: hidden; }
@@ -380,11 +380,11 @@
         /* --- ANIMACIONES Y GLOBOS NUEVOS --- */
 
                 /* Nuevo Sobre y Sello de Cera Auténtico */
-        .envelope-container {
+               .envelope-container {
             position: fixed;
             top: 0; left: 0;
             width: 100%; height: 100%;
-            background-color: #fcfcfc; /* Fondo de papel limpio */
+            background: url('https://i.ibb.co/xtYbh8tZ/Picsart-26-04-05-14-05-36-128.jpg') center/cover no-repeat;
             z-index: 9999;
             display: flex;
             justify-content: center;
@@ -393,14 +393,9 @@
             transition: opacity 0.5s ease;
         }
         .envelope-flap {
-            position: absolute;
-            top: 0; left: 0;
-            width: 100%; height: 50%;
-            background-color: #fafafa;
-            clip-path: polygon(0 0, 100% 0, 50% 100%);
-            z-index: 1;
-            transition: transform 1s ease;
+            display: none;
         }
+
         .wax-seal-wrapper {
             position: absolute;
             top: 50%; left: 50%;
@@ -491,8 +486,9 @@
                /* Colores dinámicos y sombras: Fondo primario (Textos blancos, sombra negra fuerte) */
         .xv-color-bg *, .xv-color-bg h1, .xv-color-bg h2, .xv-color-bg h3, .xv-color-bg p, .xv-color-bg i { color: #ffffff !important; text-shadow: 2px 2px 3px #000000, -1px -1px 3px #000000, 0px 0px 5px #000000 !important; }
         
-        /* Colores dinámicos y sombras: Fondo desvanecido (Casi blanco, textos negros, sombra blanca) */
-        div[style*="rgba(255, 255, 255, 0.85)"] { background: linear-gradient(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.95)), var(--xv-color) !important; }
+               /* Colores dinámicos y sombras: Fondo desvanecido (Casi blanco, textos negros, sombra blanca) */
+        div[style*="rgba(255, 255, 255, 0.85)"] { background: linear-gradient(var(--xv-color-sec, rgba(255, 255, 255, 0.95)), var(--xv-color-sec, rgba(255, 255, 255, 0.95))), var(--xv-color) !important; }
+
         div[style*="rgba(255, 255, 255, 0.85)"] *, div[style*="rgba(255, 255, 255, 0.85)"] h1, div[style*="rgba(255, 255, 255, 0.85)"] h2, div[style*="rgba(255, 255, 255, 0.85)"] h3, div[style*="rgba(255, 255, 255, 0.85)"] p, div[style*="rgba(255, 255, 255, 0.85)"] i { color: #111111 !important; text-shadow: 2px 2px 3px #ffffff, -1px -1px 3px #ffffff, 0px 0px 8px #ffffff !important; }
 
                /* Efecto tipo video: Aparición uno por uno (cascada) rápida ajustada a 8.5 seg */
@@ -548,17 +544,17 @@
             <h1>MI PANEL<br>PROFESIONAL</h1>
             <div class="panel-divider"></div>
             <span class="action-label">¿QUÉ DESEAS HACER?</span>
-            <select class="custom-select" id="admin-select" onchange="handleAdminSelect(this.value)">
+                        <select class="custom-select" id="admin-select" onchange="handleAdminSelect(this.value)">
                 <option value="tab-gestion">Gestionar Clientes</option>
                 <option value="tab-alta">Registrar Nuevo Cliente</option>
                 <option value="tab-config">Ajustes Web Generales</option>
-                                <option value="tab-plantillas">Ver Plantillas</option>
-                                <option value="tab-decoraciones-xv">Decoración XV Años (Admin)</option>
+                <option value="tab-plantillas">Ver Plantillas</option>
+                <option value="tab-decoraciones">Decoración Boda (Admin)</option>
+                <option value="tab-decoraciones-xv">Decoración XV Años (Admin)</option>
                 <option value="tab-decoraciones-pers">Decoración Personalizado (Admin)</option>
                 <option value="logout">Cerrar Sesión</option>
-
-
             </select>
+<!--  -->
         </div>
 
         <div id="tab-gestion" class="tab-content active">
@@ -589,8 +585,8 @@
 
         </div>
 
-        <div id="tab-config" class="tab-content card">
-            <h3 style="margin-bottom: 20px;">Ajustes del Login</h3>
+              <div id="tab-config" class="tab-content card">
+            <h3 style="margin-bottom: 20px;">Ajustes del Login y Sistema</h3>
             <div class="form-group" style="margin-bottom: 15px;">
                 <label>Mensaje de Contacto</label>
                 <input type="text" id="adm-conf-msg" placeholder="Ej: ¿No tienes cuenta? Contacta al proveedor">
@@ -599,6 +595,40 @@
                 <label>WhatsApp del Proveedor (+52)</label>
                 <input type="text" id="adm-conf-wa" placeholder="+52...">
             </div>
+            <hr style="border: 1px solid #e5e7eb; margin: 20px 0;">
+            <h3 style="margin-bottom: 15px; color: var(--gold);">Imágenes de Carta (Sobres)</h3>
+            <p style="font-size: 0.85em; color: #6b7280; margin-bottom: 15px;">Sube las imágenes que se mostrarán antes de abrir las invitaciones para cada tipo de evento.</p>
+                        <div class="form-row">
+                <div class="form-group">
+                    <label>Carta Infantil</label>
+                    <input type="file" id="file-adm-carta-inf" accept="image/*" style="display:none;" onchange="subirACloudinary(this, 'adm-carta-inf', 'image')">
+                    <button type="button" class="btn btn-outline" id="btn-adm-carta-inf" onclick="document.getElementById('file-adm-carta-inf').click()"><i class="fas fa-upload"></i> Subir</button>
+                    <div id="prev-adm-carta-inf" style="display:none; margin-top:5px;"><img src="" style="max-height:40px; border-radius:4px;"><button type="button" onclick="document.getElementById('adm-carta-inf').value=''; this.parentElement.style.display='none'; document.getElementById('btn-adm-carta-inf').style.display='inline-block';" style="background:none; border:none; color:#ef4444; margin-left:5px; cursor:pointer;"><i class="fas fa-trash-alt"></i></button></div>
+                    <input type="hidden" id="adm-carta-inf">
+                </div>
+                <div class="form-group">
+                    <label>Carta XV Años</label>
+                    <input type="file" id="file-adm-carta-xv" accept="image/*" style="display:none;" onchange="subirACloudinary(this, 'adm-carta-xv', 'image')">
+                    <button type="button" class="btn btn-outline" id="btn-adm-carta-xv" onclick="document.getElementById('file-adm-carta-xv').click()"><i class="fas fa-upload"></i> Subir</button>
+                    <div id="prev-adm-carta-xv" style="display:none; margin-top:5px;"><img src="" style="max-height:40px; border-radius:4px;"><button type="button" onclick="document.getElementById('adm-carta-xv').value=''; this.parentElement.style.display='none'; document.getElementById('btn-adm-carta-xv').style.display='inline-block';" style="background:none; border:none; color:#ef4444; margin-left:5px; cursor:pointer;"><i class="fas fa-trash-alt"></i></button></div>
+                    <input type="hidden" id="adm-carta-xv">
+                </div>
+                <div class="form-group">
+                    <label>Carta Boda</label>
+                    <input type="file" id="file-adm-carta-boda" accept="image/*" style="display:none;" onchange="subirACloudinary(this, 'adm-carta-boda', 'image')">
+                    <button type="button" class="btn btn-outline" id="btn-adm-carta-boda" onclick="document.getElementById('file-adm-carta-boda').click()"><i class="fas fa-upload"></i> Subir</button>
+                    <div id="prev-adm-carta-boda" style="display:none; margin-top:5px;"><img src="" style="max-height:40px; border-radius:4px;"><button type="button" onclick="document.getElementById('adm-carta-boda').value=''; this.parentElement.style.display='none'; document.getElementById('btn-adm-carta-boda').style.display='inline-block';" style="background:none; border:none; color:#ef4444; margin-left:5px; cursor:pointer;"><i class="fas fa-trash-alt"></i></button></div>
+                    <input type="hidden" id="adm-carta-boda">
+                </div>
+                <div class="form-group">
+                    <label>Carta Personalizado</label>
+                    <input type="file" id="file-adm-carta-pers" accept="image/*" style="display:none;" onchange="subirACloudinary(this, 'adm-carta-pers', 'image')">
+                    <button type="button" class="btn btn-outline" id="btn-adm-carta-pers" onclick="document.getElementById('file-adm-carta-pers').click()"><i class="fas fa-upload"></i> Subir</button>
+                    <div id="prev-adm-carta-pers" style="display:none; margin-top:5px;"><img src="" style="max-height:40px; border-radius:4px;"><button type="button" onclick="document.getElementById('adm-carta-pers').value=''; this.parentElement.style.display='none'; document.getElementById('btn-adm-carta-pers').style.display='inline-block';" style="background:none; border:none; color:#ef4444; margin-left:5px; cursor:pointer;"><i class="fas fa-trash-alt"></i></button></div>
+                    <input type="hidden" id="adm-carta-pers">
+                </div>
+            </div>
+
             <button class="btn btn-green" onclick="guardarConfiguracion()">Guardar Cambios</button>
         </div>
 
@@ -966,7 +996,8 @@
                                 <div class="form-row">
                     <div class="form-group"><label>Código de Vestimenta</label><input type="text" id="xv-dresscode" placeholder="Ej: Formal / Etiqueta"></div>
                     <div class="form-group"><label>Color Reservado</label><input type="text" id="xv-color-reservado" placeholder="Ej: Rosa Gold"></div>
-                    <div class="form-group"><label>Color Tema (Fondo Misa/Recepción)</label><input type="color" id="xv-color" value="#e3a5a5" style="height: 45px; padding: 2px; cursor: pointer;"></div>
+                                       <div class="form-group"><label>Color Tema (Fondo Misa/Recepción)</label><input type="color" id="xv-color" value="#e3a5a5" style="height: 45px; padding: 2px; cursor: pointer;"></div>
+                    <div class="form-group"><label>Color Secundario (Difuminado)</label><input type="color" id="xv-color-sec" value="#ffffff" style="height: 45px; padding: 2px; cursor: pointer;"></div>
                 </div>
 
                 <div class="form-group" style="margin-bottom: 15px;"><label>Frase Corta o Pensamiento</label><input type="text" id="xv-frase" placeholder="Ej: Hay momentos en la vida que son especiales por compartirlos..."></div>
@@ -1166,15 +1197,9 @@
         <button class="btn btn-green" id="btnSaveTemplate" onclick="saveInvitation()" style="font-size: 1.1em; padding: 15px;"><i class="fas fa-magic"></i> Generar Invitación Mágica</button>
     </div>
         <div id="public-view" style="display: none; width: 100%; min-height: 100vh;">
-        <div id="start-overlay" class="envelope-container">
+               <div id="start-overlay" class="envelope-container" onclick="startExperience()" style="cursor: pointer;">
             <div class="envelope-flap"></div>
-            <div class="wax-seal-wrapper" onclick="startExperience()">
-                <div class="wax-seal">
-                    <span>ABRIR</span>
-                </div>
-            </div>
         </div>
-
 
         <div class="particle-container" id="render-particles"></div>
         
@@ -1300,7 +1325,8 @@
                     <div style="display: flex; justify-content: center; margin-bottom: 30px;">
                         <img src="https://i.ibb.co/bRzf5wG0/icono.png" style="height: 100px; width: auto; object-fit: contain;" alt="Código Formal">
                     </div>
-                    <p class="xv-font-main" style="font-size: 1.4rem; color: #555;">El color <strong id="rxv-color-reservado" style="color: #111;"></strong> está reservado.</p>
+                                       <p class="xv-font-main" style="font-size: 1.4rem; color: #555;">El color <strong id="rxv-color-reservado" style="color: var(--xv-color) !important; text-shadow: 1px 1px 0px rgba(0,0,0,0.2) !important;"></strong> está reservado.</p>
+
                 </div>
 
                 <div class="xv-section xv-reveal xv-color-bg">
@@ -1418,7 +1444,8 @@
     <div style="display: flex; justify-content: center; margin-bottom: 30px;">
         <img src="https://i.ibb.co/bRzf5wG0/icono.png" style="height: 100px; width: auto; object-fit: contain;" alt="Código Formal">
     </div>
-    <p class="xv-font-main" style="font-size: 1.4rem; color: #555;">El color <strong id="rbd-color-reservado" style="color: #111;"></strong> está reservado.</p>
+       <p class="xv-font-main" style="font-size: 1.4rem; color: #555;">El color <strong id="rbd-color-reservado" style="color: var(--xv-color) !important; text-shadow: 1px 1px 0px rgba(0,0,0,0.2) !important;"></strong> está reservado.</p>
+
 </div>
 
 <div class="xv-section xv-reveal xv-color-bg">
@@ -1646,10 +1673,11 @@
                     if(document.getElementById('xv-hora-recepcion')) document.getElementById('xv-hora-recepcion').value = data.xvHoraRecepcion || '';
                     if(document.getElementById('xv-maps-salon')) document.getElementById('xv-maps-salon').value = data.xvMapsSalon || '';
                     if(document.getElementById('xv-dresscode')) document.getElementById('xv-dresscode').value = data.xvDresscode || '';
-                    if(document.getElementById('xv-color-reservado')) document.getElementById('xv-color-reservado').value = data.xvColorReservado || '';
+                                        if(document.getElementById('xv-color-reservado')) document.getElementById('xv-color-reservado').value = data.xvColorReservado || '';
                     if(document.getElementById('xv-color')) document.getElementById('xv-color').value = data.xvColor || '#e3a5a5';
+                    if(document.getElementById('xv-color-sec')) document.getElementById('xv-color-sec').value = data.xvColorSec || '#ffffff';
                     if(document.getElementById('xv-frase')) document.getElementById('xv-frase').value = data.xvFrase || '';                    
-                                          if(document.getElementById('xv-wa')) document.getElementById('xv-wa').value = data.xvWa || '';
+                   if(document.getElementById('xv-wa')) document.getElementById('xv-wa').value = data.xvWa || '';
                     if(document.getElementById('xv-musica')) document.getElementById('xv-musica').value = data.xvMusica || '';
                     if(document.getElementById('xv-portada')) document.getElementById('xv-portada').value = data.xvPortada || '';
                     if(document.getElementById('xv-foto')) document.getElementById('xv-foto').value = data.xvFoto || '';
@@ -1837,12 +1865,30 @@
 
             });
 
-            get(ref(db, 'settings/login')).then(snap => {
+                       get(ref(db, 'settings/login')).then(snap => {
                 if(snap.val()) {
-                    document.getElementById('adm-conf-msg').value = snap.val().mensaje || '';
-                    document.getElementById('adm-conf-wa').value = snap.val().wa || '';
+                    const data = snap.val();
+                    document.getElementById('adm-conf-msg').value = data.mensaje || '';
+                    document.getElementById('adm-conf-wa').value = data.wa || '';
+                    if(document.getElementById('adm-carta-inf')) {
+                        document.getElementById('adm-carta-inf').value = data.cartaInf || '';
+                        if(data.cartaInf) { document.getElementById('prev-adm-carta-inf').style.display = 'block'; document.getElementById('prev-adm-carta-inf').querySelector('img').src = data.cartaInf; document.getElementById('btn-adm-carta-inf').style.display = 'none'; }
+                    }
+                    if(document.getElementById('adm-carta-xv')) {
+                        document.getElementById('adm-carta-xv').value = data.cartaXv || '';
+                        if(data.cartaXv) { document.getElementById('prev-adm-carta-xv').style.display = 'block'; document.getElementById('prev-adm-carta-xv').querySelector('img').src = data.cartaXv; document.getElementById('btn-adm-carta-xv').style.display = 'none'; }
+                    }
+                                        if(document.getElementById('adm-carta-boda')) {
+                        document.getElementById('adm-carta-boda').value = data.cartaBoda || '';
+                        if(data.cartaBoda) { document.getElementById('prev-adm-carta-boda').style.display = 'block'; document.getElementById('prev-adm-carta-boda').querySelector('img').src = data.cartaBoda; document.getElementById('btn-adm-carta-boda').style.display = 'none'; }
+                    }
+                    if(document.getElementById('adm-carta-pers')) {
+                        document.getElementById('adm-carta-pers').value = data.cartaPers || '';
+                        if(data.cartaPers) { document.getElementById('prev-adm-carta-pers').style.display = 'block'; document.getElementById('prev-adm-carta-pers').querySelector('img').src = data.cartaPers; document.getElementById('btn-adm-carta-pers').style.display = 'none'; }
+                    }
                 }
             });
+
             get(ref(db, 'settings/boda_decoraciones')).then(snap => {
                 const decs = snap.val();
                 if(decs) {
@@ -1972,15 +2018,20 @@
             }
         };
 
-        window.guardarConfiguracion = async () => {
+                                            window.guardarConfiguracion = async () => {
             showLoader();
             await set(ref(db, 'settings/login'), { 
                 mensaje: document.getElementById('adm-conf-msg').value, 
-                wa: document.getElementById('adm-conf-wa').value 
+                wa: document.getElementById('adm-conf-wa').value,
+                cartaInf: document.getElementById('adm-carta-inf') ? document.getElementById('adm-carta-inf').value : '',
+                cartaXv: document.getElementById('adm-carta-xv') ? document.getElementById('adm-carta-xv').value : '',
+                cartaBoda: document.getElementById('adm-carta-boda') ? document.getElementById('adm-carta-boda').value : '',
+                cartaPers: document.getElementById('adm-carta-pers') ? document.getElementById('adm-carta-pers').value : ''
             });
             hideLoader();
             Swal.fire('Guardado', 'Configuración actualizada', 'success');
         };
+
         window.guardarDecoracionesAdmin = async () => {
             showLoader();
             const decCampos = ['adm-rbd-pie-portada', 'adm-rbd-pie-fecha', 'adm-rbd-margen-padres', 'adm-rbd-pie-faltan', 'adm-rbd-pie-misa', 'adm-rbd-pie-recepcion', 'adm-rbd-margen-vestimenta', 'adm-rbd-pie-regalos', 'adm-rbd-margen-momentos', 'adm-rbd-pie-confirmacion'];
@@ -2137,10 +2188,12 @@
                 xvHoraRecepcion: document.getElementById('xv-hora-recepcion') ? document.getElementById('xv-hora-recepcion').value : '',
                 xvMapsSalon: document.getElementById('xv-maps-salon') ? document.getElementById('xv-maps-salon').value : '',
                                 xvDresscode: document.getElementById('xv-dresscode') ? document.getElementById('xv-dresscode').value : '',
-                xvColorReservado: document.getElementById('xv-color-reservado') ? document.getElementById('xv-color-reservado').value : '',
+                                xvColorReservado: document.getElementById('xv-color-reservado') ? document.getElementById('xv-color-reservado').value : '',
                 xvColor: document.getElementById('xv-color') ? document.getElementById('xv-color').value : '#e3a5a5',
+                xvColorSec: document.getElementById('xv-color-sec') ? document.getElementById('xv-color-sec').value : '#ffffff',
                 
                                 xvFrase: document.getElementById('xv-frase') ? document.getElementById('xv-frase').value : '',
+
                 xvWa: document.getElementById('xv-wa') ? document.getElementById('xv-wa').value : '',
                 xvMusica: document.getElementById('xv-musica') ? document.getElementById('xv-musica').value : '',
                 xvPortada: document.getElementById('xv-portada') ? document.getElementById('xv-portada').value : '',
@@ -2270,8 +2323,8 @@
         };
 
         // RENDERIZADOR PÚBLICO
-               async function loadPublicInvitation(userUid, invitationId) {
-            let snap, data, adminDecSnap, adminDec = {}, adminDecXv = {};
+                             async function loadPublicInvitation(userUid, invitationId) {
+            let snap, data, adminDecSnap, adminDec = {}, adminDecXv = {}, globalConfig = {};
                        try {
                 snap = await get(ref(db, `invitations/${userUid}/${invitationId}`));
                 data = snap.val();
@@ -2279,13 +2332,23 @@
                 if (adminDecSnap.exists()) adminDec = adminDecSnap.val();
                 const adminDecXvSnap = await get(ref(db, 'settings/xv_decoraciones'));
                 if (adminDecXvSnap.exists()) adminDecXv = adminDecXvSnap.val();
+                const globalSnap = await get(ref(db, 'settings/login'));
+                if (globalSnap.exists()) globalConfig = globalSnap.val();
             } catch (error) { document.getElementById('loader').innerHTML = '<h2>Error de conexión.</h2>'; return; }
 
             if (!data) { document.getElementById('loader').innerHTML = '<h2>Invitación no encontrada</h2>'; return; }
 
             document.body.style.fontFamily = data.fuente; document.getElementById('public-view').style.fontFamily = data.fuente;
             if(data.fondo) document.body.style.backgroundImage = `url('${data.fondo}')`;
+
+                       let bgCarta = 'https://i.ibb.co/xtYbh8tZ/Picsart-26-04-05-14-05-36-128.jpg';
+            if(data.tipo === 'infantil' && globalConfig.cartaInf) bgCarta = globalConfig.cartaInf;
+            else if(data.tipo === 'xv_anos' && globalConfig.cartaXv) bgCarta = globalConfig.cartaXv;
+            else if(data.tipo === 'boda' && globalConfig.cartaBoda) bgCarta = globalConfig.cartaBoda;
+            else if(data.tipo === 'personalizado' && globalConfig.cartaPers) bgCarta = globalConfig.cartaPers;
             
+            document.getElementById('start-overlay').style.setProperty('background-image', `url('${bgCarta}')`, 'important');
+
             const titleEl = document.getElementById('render-nombre');
             titleEl.innerText = data.nombre; titleEl.className = `inv-title ${data.animNombre}`; 
             document.getElementById('render-edad').innerText = data.edad;
@@ -2314,9 +2377,13 @@
                     document.querySelectorAll('#render-esqueleto-boda .fa-rings').forEach(el => el.style.display = 'none');
                 }
                                      
-                                document.documentElement.style.setProperty('--xv-color', data.xvColor || '#e3a5a5');
+                                                                document.documentElement.style.setProperty('--xv-color', data.xvColor || '#e3a5a5');
+                const hexSec = data.xvColorSec || '#ffffff';
+                let r = parseInt(hexSec.slice(1, 3), 16) || 255, g = parseInt(hexSec.slice(3, 5), 16) || 255, b = parseInt(hexSec.slice(5, 7), 16) || 255;
+                document.documentElement.style.setProperty('--xv-color-sec', `rgba(${r}, ${g}, ${b}, 0.95)`);
                 
                 // 1. Modificar el Loader para que parezca carta abriéndose con el color seleccionado
+
                 const loader = document.getElementById('loader');
                 if (loader) {
                     document.getElementById('loader-text').innerHTML = 'Esperando...<span>Cargando datos</span>';
@@ -2378,8 +2445,9 @@
                 document.getElementById('rbd-maps-salon').href = data.xvMapsSalon || '#';
                 if(data.xvImgSalon) { document.getElementById('rbd-img-salon').src = data.xvImgSalon; document.getElementById('rbd-img-salon').style.display = 'block'; }
                 
-                document.getElementById('rbd-dresscode').innerText = data.xvDresscode || 'Formal';
-                if(data.xvRegalo) { document.getElementById('rbd-box-regalo').style.display = 'block'; document.getElementById('rbd-regalo-texto').innerText = data.xvRegalo; }
+                 document.getElementById('rbd-dresscode').innerText = data.xvDresscode || 'Formal';
+                if (document.getElementById('rbd-color-reservado')) document.getElementById('rbd-color-reservado').innerText = data.xvColorReservado || '';
+                if(data.xvRegalo) { document.getElementById('rbd-box-regalo').style.display = 'block'; document.getElementById('rbd-regalo-texto').innerText = data.xvRegalo; }               
                                 if(data.xvMostrarSobres === 'no') { document.getElementById('rbd-box-sobres').style.display = 'none'; } else {
                     if(document.getElementById('rbd-titulo-sobres')) document.getElementById('rbd-titulo-sobres').innerText = data.xvTituloSobres || 'Lluvia de Sobres';
                     if(document.getElementById('rbd-texto-sobres')) document.getElementById('rbd-texto-sobres').innerText = data.xvTextoSobres || 'Es la tradición de regalar dinero en efectivo dentro de un sobre el día del evento.';
@@ -2526,11 +2594,15 @@
                     }
                 }
                 
-                // Inyectar el Color Elegido para el Tema
+                               // Inyectar el Color Elegido para el Tema
                 const themeColor = data.xvColor || '#e3a5a5';
                 document.documentElement.style.setProperty('--xv-color', themeColor);
+                const hexSecXv = data.xvColorSec || '#ffffff';
+                let rxv = parseInt(hexSecXv.slice(1, 3), 16) || 255, gxv = parseInt(hexSecXv.slice(3, 5), 16) || 255, bxv = parseInt(hexSecXv.slice(5, 7), 16) || 255;
+                document.documentElement.style.setProperty('--xv-color-sec', `rgba(${rxv}, ${gxv}, ${bxv}, 0.95)`);
 
                 // Configurar fondo HD anclado y Portada
+
                 if(data.xvFoto) {
                     document.body.style.backgroundImage = `url('${data.xvFoto}')`;
                     document.body.style.backgroundAttachment = 'fixed';
@@ -2669,12 +2741,25 @@
             
                 if(data.musica) document.getElementById('render-audio').src = data.musica;
             }
-generateParticles((data.tipo === 'xv_anos' || data.tipo === 'boda' || data.tipo === 'personalizado') ? (data.xvParticulas || 'none') : data.particulas);
-                                               
-            hideLoader(); document.getElementById('public-view').style.display = 'block';
+            generateParticles((data.tipo === 'xv_anos' || data.tipo === 'boda' || data.tipo === 'personalizado') ? (data.xvParticulas || 'none') : data.particulas);
+            
+            const mediaElements = Array.from(document.querySelectorAll('#public-view img, #render-audio')).filter(el => el.src && el.src !== window.location.href);
+            const mediaPromises = mediaElements.map(el => new Promise(resolve => {
+                if (el.tagName.toLowerCase() === 'img') {
+                    if (el.complete) resolve();
+                    else { el.onload = resolve; el.onerror = resolve; }
+                } else if (el.tagName.toLowerCase() === 'audio') {
+                    if (el.readyState >= 3) resolve();
+                    else { el.oncanplaythrough = resolve; el.onerror = resolve; }
+                }
+            }));
+
+            Promise.all(mediaPromises).then(() => {
+                hideLoader(); 
+                document.getElementById('public-view').style.display = 'block';
+            });
 
         }
-
                function generateParticles(type) {
             if (type === 'none') return;
             const container = document.getElementById('render-particles');
@@ -2957,4 +3042,4 @@ generateParticles((data.tipo === 'xv_anos' || data.tipo === 'boda' || data.tipo 
 
     </script>
 </body>
-</html>
+    </html>
