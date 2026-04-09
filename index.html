@@ -12,7 +12,8 @@
     <meta property="og:image:width" content="600">
     <meta property="og:image:height" content="400">
 
-    <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Fredoka:wght@400;600&family=Montserrat:wght@400;500;700;800&display=swap" rel="stylesheet">
+       <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Chewy&family=Ranchers&family=Luckiest+Guy&family=Sigmar+One&family=Titan+One&family=Fredoka:wght@400;600&family=Montserrat:wght@400;500;700;800&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
@@ -331,7 +332,9 @@
         .xv-floral-top { width: 100%; max-width: 250px; margin: -50px auto 20px auto; display: block; filter: drop-shadow(0 4px 4px rgba(0,0,0,0.1)); }
 
         .xv-floral-bottom { width: 100%; max-width: 250px; margin: 40px auto -30px auto; display: block; filter: drop-shadow(0 4px 4px rgba(0,0,0,0.1)); }
-        .xv-color-bg { background-color: var(--xv-color); color: #222; }
+                                                                               .xv-color-bg { background-color: var(--xv-color) !important; background-image: url('data:image/svg+xml;utf8,%3Csvg viewBox="0 0 250 250" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noise"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="1.5" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noise)" opacity="0.08"/%3E%3C/svg%3E'), radial-gradient(ellipse at center, rgba(255,255,255,0.4) 0%, transparent 60%, rgba(0,0,0,0.4) 100%) !important; background-size: cover; background-position: center; background-repeat: no-repeat; color: #222; }
+
+        .xv-reveal > img[id*="-pie-"], .xv-reveal > img[id*="-margen-"] { opacity: 1 !important; transform: translateY(0) !important; transition: none !important; animation: none !important; transition-delay: 0s !important; }
 
                /* --- NUEVO LOADER DE ESQUELETO --- */
         .elegant-loader { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(10px); z-index: 9999; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 20px; }
@@ -472,24 +475,39 @@
         .b-letter-cumplo { font-size: 2.2rem; color: white; background: #ff4081; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 2px solid white; box-shadow: 3px 3px 0 rgba(0,0,0,0.2); opacity: 0; transform: translateY(20px); font-family: 'Luckiest Guy', cursive; }
                .show-cumplo { animation: floatUpSimple 0.5s forwards; }
         @keyframes floatUpSimple { to { opacity: 1; transform: translateY(0); } }
-        .explode { animation: explodeAnim 0.2s forwards; }
-        @keyframes explodeAnim { 0% {transform: scale(1);} 50% {transform: scale(1.4);} 100% { transform: scale(2); opacity: 0; } }
+                       .explode { animation: explodeAnim 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        @keyframes explodeAnim { 0% {transform: scale(1); opacity: 1;} 40% {transform: scale(1.5) rotate(15deg); filter: brightness(1.5);} 100% { transform: scale(0); opacity: 0; filter: brightness(2); } }
+
                
+                                      /* Ajustes Quirúrgicos Solicitados: Textos justificados y Títulos centrados en 1 línea */
+        #render-esqueleto-boda p, #render-esqueleto-xv p, #render-esqueleto-xv h2.xv-font-main {
+            text-align: center !important;
+        }
+
+                #render-esqueleto-boda h1, #render-esqueleto-boda h2, #render-esqueleto-boda h3,
+        #render-esqueleto-xv h1, #render-esqueleto-xv h2, #render-esqueleto-xv h3 {
+            text-align: center !important;
+            white-space: normal !important;
+            word-wrap: break-word !important;
+            line-height: 1.2 !important;
+        }
+
                /* Ajustes Quirúrgicos: Tamaños de letra reducidos, unificados y fuente máquina de escribir */
         #render-esqueleto-boda .xv-font-accent, #render-esqueleto-xv .xv-font-accent { font-size: 1.8rem !important; line-height: 1.2 !important; font-weight: bold !important; }
-        #render-esqueleto-boda .xv-font-main, #render-esqueleto-xv .xv-font-main { font-family: 'Courier New', Courier, monospace !important; font-size: 1.1rem !important; line-height: 1.4 !important; font-weight: bold !important; }
+ #render-esqueleto-boda .xv-font-main, #render-esqueleto-xv .xv-font-main { font-family: 'Courier New', Courier, monospace !important; font-size: 1.1rem !important; line-height: 1.4 !important; font-weight: bold !important; }
                #render-esqueleto-boda h1, #render-esqueleto-xv h1, #render-esqueleto-boda h2, #render-esqueleto-xv h2 { font-size: 1.8rem !important; font-weight: bold !important; }
         #render-esqueleto-boda h3, #render-esqueleto-xv h3 { font-size: 1.1rem !important; font-weight: bold !important; }
         #rbd-padres-novio, #rbd-padres-novia, #rxv-padres, #rxv-padrinos, #rbd-padrinos-boda { font-size: 1.3rem !important; font-weight: bold !important; }
         #rbd-nombre-novio, #rbd-nombre-novia, #rxv-nombre { font-size: 2.2rem !important; font-weight: bold !important; }
         
-               /* Colores dinámicos y sombras: Fondo primario (Textos blancos, sombra negra fuerte) */
-        .xv-color-bg *, .xv-color-bg h1, .xv-color-bg h2, .xv-color-bg h3, .xv-color-bg p, .xv-color-bg i { color: #ffffff !important; text-shadow: 2px 2px 3px #000000, -1px -1px 3px #000000, 0px 0px 5px #000000 !important; }
+                                           /* Colores dinámicos y sombras: Fondo primario (Textos blancos, sombra negra sutil) */
+        .xv-color-bg *, .xv-color-bg h1, .xv-color-bg h2, .xv-color-bg h3, .xv-color-bg p, .xv-color-bg i { color: #ffffff !important; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5) !important; }
         
-               /* Colores dinámicos y sombras: Fondo desvanecido (Casi blanco, textos negros, sombra blanca) */
-        div[style*="rgba(255, 255, 255, 0.85)"] { background: linear-gradient(var(--xv-color-sec, rgba(255, 255, 255, 0.95)), var(--xv-color-sec, rgba(255, 255, 255, 0.95))), var(--xv-color) !important; }
+               /* Colores dinámicos y sombras: Fondo desvanecido (Casi blanco, textos negros, sombra blanca sutil) */
+               div[style*="rgba(255, 255, 255, 0.85)"] { background-color: var(--xv-color-sec) !important; background-image: url('data:image/svg+xml;utf8,%3Csvg viewBox="0 0 250 250" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noise"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="1.5" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noise)" opacity="0.08"/%3E%3C/svg%3E'), radial-gradient(ellipse at center, rgba(255,255,255,0.7) 0%, transparent 60%, rgba(0,0,0,0.1) 100%) !important; background-size: cover; background-position: center; background-repeat: no-repeat; }
 
-        div[style*="rgba(255, 255, 255, 0.85)"] *, div[style*="rgba(255, 255, 255, 0.85)"] h1, div[style*="rgba(255, 255, 255, 0.85)"] h2, div[style*="rgba(255, 255, 255, 0.85)"] h3, div[style*="rgba(255, 255, 255, 0.85)"] p, div[style*="rgba(255, 255, 255, 0.85)"] i { color: #111111 !important; text-shadow: 2px 2px 3px #ffffff, -1px -1px 3px #ffffff, 0px 0px 8px #ffffff !important; }
+
+        div[style*="rgba(255, 255, 255, 0.85)"] *, div[style*="rgba(255, 255, 255, 0.85)"] h1, div[style*="rgba(255, 255, 255, 0.85)"] h2, div[style*="rgba(255, 255, 255, 0.85)"] h3, div[style*="rgba(255, 255, 255, 0.85)"] p, div[style*="rgba(255, 255, 255, 0.85)"] i { color: #111111 !important; text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.7) !important; }
 
                /* Efecto tipo video: Aparición uno por uno (cascada) rápida ajustada a 8.5 seg */
         .xv-reveal > * { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
@@ -768,9 +786,9 @@
                 <small style="color: #6b7280; display: block; margin-top: 8px; font-size: 0.8em;"><i class="fas fa-info-circle"></i> Define la estructura maestra que cargará el sistema.</small>
             </div>
         </div>
-        <div id="form-infantil">
+              <div id="form-infantil">
 
-        <div class="card">
+               <div class="card">
             <h3 style="margin-bottom: 15px; border-bottom: 2px solid #f1f5f9; padding-bottom: 10px;">1. Datos Principales</h3>
             <div class="form-row">
                 <div class="form-group"><label>Nombre del Festejado/a</label><input type="text" id="ev-nombre" placeholder="Ej: Guillermo"></div>
@@ -778,16 +796,106 @@
             </div>
             <div class="form-row">
                 <div class="form-group"><label>Fecha y Hora</label><input type="datetime-local" id="ev-fecha"></div>
+            </div>
+        </div>
+
+        <div class="card" style="border-left: 4px solid var(--accent);">
+            <h3 style="margin-bottom: 15px; border-bottom: 2px solid #f1f5f9; padding-bottom: 10px;">Ajustes de Diseño y Textos</h3>
+            <div class="form-row">
                 <div class="form-group">
-                    <label>Fuente del Texto</label>
+                    <label>Fuente de Títulos</label>
                     <select id="ev-fuente" class="form-input custom-select" style="padding: 12px; border: 1px solid #d1d5db;">
-                        <option value="'Luckiest Guy', cursive">Divertida (Infantil)</option>
+                        <option value="'Luckiest Guy', cursive">Divertida Principal (Luckiest Guy)</option>
+                        <option value="'Bangers', cursive">Súper Héroe (Bangers)</option>
+                        <option value="'Sigmar One', cursive">Gruesa Animada (Sigmar)</option>
+                        <option value="'Titan One', cursive">Gordita Divertida (Titan)</option>
+                        <option value="'Chewy', cursive">Cómic Suave (Chewy)</option>
+                        <option value="'Ranchers', cursive">Rechoncha (Ranchers)</option>
                         <option value="'Fredoka', sans-serif">Moderna (XV Años)</option>
-                        <option value="'Montserrat', sans-serif">Elegante (Bodas)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Color Título (Nombre)</label>
+                    <input type="color" id="ev-color-nombre" value="#fff000" style="height: 45px; width: 100%; border: 1px solid #d1d5db; border-radius: 8px; cursor: pointer;">
+                </div>
+                <div class="form-group">
+                    <label>Color de Años (Número)</label>
+                    <input type="color" id="ev-color-edad" value="#fff000" style="height: 45px; width: 100%; border: 1px solid #d1d5db; border-radius: 8px; cursor: pointer;">
+                </div>
+                <div class="form-group">
+                    <label>Tamaño de Títulos</label>
+                    <select id="ev-tamano-texto" class="form-input custom-select" style="padding: 12px; border: 1px solid #d1d5db;">
+                        <option value="1">Normal</option>
+                        <option value="0.8">Pequeño</option>
+                        <option value="1.2">Grande</option>
+                        <option value="1.5">Extra Grande</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Fuente (Solo Año)</label>
+                    <select id="ev-fuente-edad" class="form-input custom-select" style="padding: 12px; border: 1px solid #d1d5db;">
+                        <option value="">Igual al Título</option>
+                        <option value="'Luckiest Guy', cursive">Luckiest Guy</option>
+                        <option value="'Bangers', cursive">Bangers</option>
+                        <option value="'Sigmar One', cursive">Sigmar One</option>
+                        <option value="'Titan One', cursive">Titan One</option>
+                        <option value="'Chewy', cursive">Chewy</option>
+                        <option value="'Ranchers', cursive">Ranchers</option>
+                        <option value="'Fredoka', sans-serif">Moderna</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Efecto (Solo Año)</label>
+                    <select id="ev-anim-edad" class="form-input custom-select" style="padding: 12px; border: 1px solid #d1d5db;">
+                        <option value="">Ninguno</option>
+                        <option value="anim-vibrate">Vibración Constante</option>
+                        <option value="anim-bounce">Rebote</option>
+                        <option value="anim-neon">Resplandor Neón</option>
+                        <option value="anim-gold">Sombra Dorada</option>
+                        <option value="anim-shake">Sacudida Fuerte</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Tamaño (Solo Año)</label>
+                    <select id="ev-tamano-edad" class="form-input custom-select" style="padding: 12px; border: 1px solid #d1d5db;">
+                        <option value="">Igual al Título</option>
+                        <option value="0.8">Pequeño</option>
+                        <option value="1">Normal</option>
+                        <option value="1.2">Grande</option>
+                        <option value="1.5">Extra Grande</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Fuente (Dirección y Textos)</label>
+                    <select id="ev-fuente-textos" class="form-input custom-select" style="padding: 12px; border: 1px solid #d1d5db;">
+                        <option value="">Por Defecto</option>
+                        <option value="'Luckiest Guy', cursive">Luckiest Guy</option>
+                        <option value="'Bangers', cursive">Bangers</option>
+                        <option value="'Fredoka', sans-serif">Moderna (Fredoka)</option>
+                        <option value="'Montserrat', sans-serif">Elegante (Montserrat)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Color (Dirección y Textos)</label>
+                    <input type="color" id="ev-color-textos" value="#ffffff" style="height: 45px; width: 100%; border: 1px solid #d1d5db; border-radius: 8px; cursor: pointer;">
+                </div>
+                 <div class="form-group">
+                    <label>Tamaño (Dirección y Textos)</label>
+                    <select id="ev-tamano-textos" class="form-input custom-select" style="padding: 12px; border: 1px solid #d1d5db;">
+                        <option value="1">Normal</option>
+                        <option value="0.8">Pequeño</option>
+                        <option value="1.2">Grande</option>
                     </select>
                 </div>
             </div>
         </div>
+
                 <div class="card">
             <h3 style="margin-bottom: 15px; border-bottom: 2px solid #f1f5f9; padding-bottom: 10px;">2. Multimedia y "Huecos"</h3>
             <div class="form-group" style="margin-bottom: 15px;">
@@ -835,7 +943,8 @@
                <div class="form-row">
                 <div class="form-group">
                     <label>Música de Fondo (MP3)</label>
-                    <input type="file" id="file-ev-musica" accept="audio/*,video/*" style="display: none;" onchange="subirACloudinary(this, 'ev-musica', 'audio')">
+                                                                              <input type="file" id="file-ev-musica" accept="audio/*" style="display: none;" onchange="subirACloudinary(this, 'ev-musica', 'audio')">
+
                     <button type="button" class="btn btn-outline" id="btn-ev-musica" onclick="document.getElementById('file-ev-musica').click()"><i class="fas fa-music"></i> Subir Audio</button>
                     <div id="prev-ev-musica" style="margin-top: 10px; display: none;">
                         <i class="fas fa-volume-up fa-2x" style="color: #3b82f6;"></i>
@@ -996,15 +1105,83 @@
                                 <div class="form-row">
                     <div class="form-group"><label>Código de Vestimenta</label><input type="text" id="xv-dresscode" placeholder="Ej: Formal / Etiqueta"></div>
                     <div class="form-group"><label>Color Reservado</label><input type="text" id="xv-color-reservado" placeholder="Ej: Rosa Gold"></div>
-                                       <div class="form-group"><label>Color Tema (Fondo Misa/Recepción)</label><input type="color" id="xv-color" value="#e3a5a5" style="height: 45px; padding: 2px; cursor: pointer;"></div>
-                    <div class="form-group"><label>Color Secundario (Difuminado)</label><input type="color" id="xv-color-sec" value="#ffffff" style="height: 45px; padding: 2px; cursor: pointer;"></div>
+                                                                                                                                        <div class="form-group">
+                        <label>Color Tema (Fondo Misa/Recepción)</label>
+                        <div style="display: flex; gap: 5px;">
+                            <input type="color" id="xv-color" value="#e3a5a5" list="colores-primarios" style="height: 45px; width: 60px; padding: 2px; cursor: pointer;" oninput="document.getElementById('xv-color-text').value = this.value">
+                            <input type="text" id="xv-color-text" value="#e3a5a5" placeholder="#Hex" style="flex: 1; border: 1px solid #d1d5db; border-radius: 8px; padding: 10px; font-family: monospace;" oninput="document.getElementById('xv-color').value = this.value">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Color Secundario (Difuminado)</label>
+                        <div style="display: flex; gap: 5px;">
+                            <input type="color" id="xv-color-sec" value="#ffffff" list="colores-secundarios" style="height: 45px; width: 60px; padding: 2px; cursor: pointer;" oninput="document.getElementById('xv-color-sec-text').value = this.value">
+                            <input type="text" id="xv-color-sec-text" value="#ffffff" placeholder="#Hex" style="flex: 1; border: 1px solid #d1d5db; border-radius: 8px; padding: 10px; font-family: monospace;" oninput="document.getElementById('xv-color-sec').value = this.value">
+                        </div>
+                    </div>
+                    <div class="form-row" style="width: 100%;">
+                        <div class="form-group" style="width: 100%;">
+                            <label>Textura Principal (Fondo Tema)</label>
+                            <input type="file" id="file-xv-textura" accept="image/*" style="display: none;" onchange="subirACloudinary(this, 'xv-textura', 'image')">
+                            <button type="button" class="btn btn-outline" id="btn-xv-textura" onclick="document.getElementById('file-xv-textura').click()"><i class="fas fa-upload"></i> Subir Textura</button>
+                            <div id="prev-xv-textura" style="margin-top: 10px; display: none;">
+                                <img src="" style="max-height: 45px; border-radius: 8px; border: 1px solid #d1d5db;">
+                                <button type="button" onclick="document.getElementById('xv-textura').value=''; document.getElementById('prev-xv-textura').style.display='none'; document.getElementById('btn-xv-textura').style.display='inline-block';" style="background:none; border:none; color:#ef4444; margin-left:5px; cursor:pointer;"><i class="fas fa-trash-alt"></i></button>
+                            </div>
+                            <input type="hidden" id="xv-textura">
+                        </div>
+                        <div class="form-group" style="width: 100%;">
+                            <label>Textura Secundaria (Fondo Difuminado)</label>
+                            <input type="file" id="file-xv-textura-sec" accept="image/*" style="display: none;" onchange="subirACloudinary(this, 'xv-textura-sec', 'image')">
+                            <button type="button" class="btn btn-outline" id="btn-xv-textura-sec" onclick="document.getElementById('file-xv-textura-sec').click()"><i class="fas fa-upload"></i> Subir Textura 2</button>
+                            <div id="prev-xv-textura-sec" style="margin-top: 10px; display: none;">
+                                <img src="" style="max-height: 45px; border-radius: 8px; border: 1px solid #d1d5db;">
+                                <button type="button" onclick="document.getElementById('xv-textura-sec').value=''; document.getElementById('prev-xv-textura-sec').style.display='none'; document.getElementById('btn-xv-textura-sec').style.display='inline-block';" style="background:none; border:none; color:#ef4444; margin-left:5px; cursor:pointer;"><i class="fas fa-trash-alt"></i></button>
+                            </div>
+                            <input type="hidden" id="xv-textura-sec">
+                        </div>
+                    </div>
+                    <datalist id="colores-primarios">
+                        <option value="#d4af37" label="Dorado"></option><option value="#e3a5a5" label="Rosa Gold"></option><option value="#c0c0c0" label="Plata"></option>
+                        <option value="#b76e79" label="Oro Rosa"></option><option value="#800020" label="Vino"></option><option value="#4a5d23" label="Verde Olivo"></option>
+                        <option value="#002366" label="Azul Rey"></option><option value="#fdf5e6" label="Beige"></option><option value="#1a1a1a" label="Negro Elegante"></option>
+                        <option value="#004b49" label="Esmeralda"></option><option value="#36454f" label="Carbón"></option><option value="#cda434" label="Oro Viejo"></option>
+                        <option value="#e6e6fa" label="Marfil"></option><option value="#d8bfd8" label="Lavanda"></option><option value="#ffb6c1" label="Rosa Palo"></option>
+                        <option value="#8b4513" label="Rojo Óxido"></option><option value="#483c32" label="Gris Taupe"></option><option value="#2f4f4f" label="Marrón Nogal"></option>
+                        <option value="#708090" label="Gris Pizarra"></option><option value="#000080" label="Azul Marino"></option><option value="#cc7722" label="Cobre"></option>
+                        <option value="#b0c4de" label="Cardo"></option>
+                    </datalist>
+                    <datalist id="colores-secundarios">
+                        <option value="#f2e2a7" label="Dorado Claro"></option><option value="#f4dada" label="Rosa Gold Claro"></option><option value="#e6e6e6" label="Plata Claro"></option>
+                        <option value="#e2bcc2" label="Oro Rosa Claro"></option><option value="#cc7a8c" label="Vino Claro"></option><option value="#9db46f" label="Verde Olivo Claro"></option>
+                        <option value="#6688cc" label="Azul Rey Claro"></option><option value="#ffffff" label="Blanco"></option><option value="#666666" label="Gris Oscuro"></option>
+                        <option value="#66b2b0" label="Esmeralda Claro"></option><option value="#7d8c97" label="Carbón Claro"></option><option value="#e8ce84" label="Oro Viejo Claro"></option>
+                        <option value="#f8f8ff" label="Blanco Fantasma"></option><option value="#eee6ee" label="Lavanda Claro"></option><option value="#ffe6ea" label="Rosa Palo Claro"></option>
+                        <option value="#c68c68" label="Óxido Claro"></option><option value="#8a7d72" label="Taupe Claro"></option><option value="#7a9a9a" label="Nogal Claro"></option>
+                        <option value="#a3b3c2" label="Pizarra Claro"></option><option value="#6666e6" label="Marino Claro"></option><option value="#e6b27d" label="Cobre Claro"></option>
+                        <option value="#d1dcec" label="Cardo Claro"></option>
+                    </datalist>
+
+
+                    <datalist id="colores-elegantes">
+                        <option value="#d4af37" label="Dorado"></option>
+                        <option value="#e3a5a5" label="Rosa Gold"></option>
+                        <option value="#c0c0c0" label="Plata"></option>
+                        <option value="#b76e79" label="Oro Rosa"></option>
+                        <option value="#800020" label="Vino"></option>
+                        <option value="#4a5d23" label="Verde Olivo"></option>
+                        <option value="#002366" label="Azul Rey"></option>
+                        <option value="#fdf5e6" label="Beige"></option>
+                    </datalist>
+
                 </div>
 
                 <div class="form-group" style="margin-bottom: 15px;"><label>Frase Corta o Pensamiento</label><input type="text" id="xv-frase" placeholder="Ej: Hay momentos en la vida que son especiales por compartirlos..."></div>
                 <div class="form-row">
                     <div class="form-group">
                         <label>Música de Fondo (MP3)</label>
-                        <input type="file" id="file-xv-musica" accept="audio/*,video/*" style="display: none;" onchange="subirACloudinary(this, 'xv-musica', 'audio')">
+                                                                       <input type="file" id="file-xv-musica" accept="audio/*" style="display: none;" onchange="subirACloudinary(this, 'xv-musica', 'audio')">
+
                         <button type="button" class="btn btn-outline" id="btn-xv-musica" onclick="document.getElementById('file-xv-musica').click()"><i class="fas fa-music"></i> Subir Audio</button>
                         <div id="prev-xv-musica" style="margin-top: 10px; display: none;">
                             <i class="fas fa-volume-up fa-2x" style="color: #3b82f6;"></i>
@@ -1225,39 +1402,65 @@
             <div id="section-name" style="margin-top: 20px; width: 100%;">
                 <h1 class="inv-title" id="render-nombre" style="color: #fff000; opacity: 0; transform: scale(0);">NOMBRE</h1>
             </div>           
-            <div id="section-age" style="display: none; flex-direction: column; align-items: center; margin-top: 10px; width: 100%;">
-                <div class="cumplo-container" id="cumplo-text">
-                    <div class="b-letter-cumplo lb-1">C</div>
-                    <div class="b-letter-cumplo lb-2">U</div>
-                    <div class="b-letter-cumplo lb-3">M</div>
-                    <div class="b-letter-cumplo lb-4">P</div>
-                    <div class="b-letter-cumplo lb-1">L</div>
-                    <div class="b-letter-cumplo lb-2">O</div>
+                                                                    <div id="section-age" style="display: none; flex-direction: column; align-items: center; margin-top: 10px; width: 100%;">
+                               <div class="balloons-text-container" id="cumplo-text" style="opacity: 0; transition: opacity 0.5s;">
+                    <div class="letter-balloon lb-1">¿</div>
+                    <div class="letter-balloon lb-2">C</div>
+                    <div class="letter-balloon lb-3">U</div>
+                    <div class="letter-balloon lb-4">A</div>
+                    <div class="letter-balloon lb-1">N</div>
+                    <div class="letter-balloon lb-2">T</div>
+                    <div class="letter-balloon lb-3">O</div>
+                    <div class="letter-balloon lb-4">S</div>
+                    <div style="width: 10px;"></div>
+                    <div class="letter-balloon lb-1">A</div>
+                    <div class="letter-balloon lb-2">Ñ</div>
+                    <div class="letter-balloon lb-3">O</div>
+                    <div class="letter-balloon lb-4">S</div>
+                    <div style="width: 10px;"></div>
+                    <div class="letter-balloon lb-1">C</div>
+                    <div class="letter-balloon lb-2">U</div>
+                    <div class="letter-balloon lb-3">M</div>
+                    <div class="letter-balloon lb-4">P</div>
+                    <div class="letter-balloon lb-1">L</div>
+                    <div class="letter-balloon lb-2">O</div>
+                    <div class="letter-balloon lb-3">?</div>
                 </div>
-                <div style="font-size: 3.5rem; color: #fff000; text-shadow: 3px 3px 0 #000; -webkit-text-stroke: 1.5px black; font-weight: bold; transform: scale(0); opacity: 0;" id="age-number-anim">
-                    <span id="render-edad">0</span> AÑOS!
+                              
+
+                <div id="counting-balloons" style="display: none; justify-content: center; align-items: center; min-height: 80px; margin-bottom: 10px;"></div>
+                <div style="display: flex; flex-direction: column; align-items: center; transform: scale(0); opacity: 0;" id="age-number-anim">
+                    <div style="font-size: 5.5rem; color: #fff000; text-shadow: 4px 4px 0px #000, 0px 0px 10px rgba(0,0,0,0.5); -webkit-text-stroke: 2.5px black; font-weight: bold; line-height: 1; letter-spacing: 2px;">
+                        <span id="render-edad">0</span> AÑOS!
+                    </div>
                 </div>
             </div>
 
-            <div id="section-details" style="opacity: 0; transform: translateY(30px); width: 100%; display: flex; flex-direction: column; align-items: center; margin-top: 30px;">
-                <div class="scene-container">
-                    <img src="" id="render-img1" class="slot-img" style="display: none;" alt="Personaje Izquierda">
-                    <div style="display: flex; flex-direction: column; align-items: center;">
-                        <img src="" id="render-img2" class="slot-img" style="display: none; max-width: 100px; margin-bottom: -20px; z-index: 5;" alt="Objeto Central">
-                        <div style="background: rgba(0,0,0,0.7); padding: 15px; border-radius: 12px; border: 2px solid #fff000; z-index: 2;">
-                            <h3 style="color: #00d2ff; font-family: sans-serif; font-size: 0.9rem; margin-bottom: 5px;">¿DÓNDE Y CUÁNDO?</h3>
-                            <p id="render-fecha-texto" style="font-size: 1rem; margin-bottom: 5px;"></p>
-                            <p id="render-direccion" style="font-size: 0.8rem; line-height: 1.2;"></p>
-                        </div>
+            <div id="section-details" style="opacity: 0; transform: translateY(30px); width: 100%; display: flex; flex-direction: column; align-items: center; margin-top: 20px;">
+                <div class="scene-container" style="position: relative; width: 100%; max-width: 340px; display: flex; flex-direction: column; align-items: center;">
+                    
+                    <img src="" id="render-img2" class="slot-img" style="display: none; max-width: 140px; z-index: 5; margin-bottom: -30px;" alt="Objeto Central">
+                    
+                    <div style="background: rgba(0,0,0,0.75); padding: 30px 15px 20px 15px; border-radius: 15px; border: 3px solid #fff000; z-index: 3; width: 100%; position: relative; box-shadow: 0 5px 15px rgba(0,0,0,0.5); margin-bottom: 5px;">
+                        <h3 style="color: #00d2ff; font-family: 'Montserrat', sans-serif; font-size: 1.3rem; font-weight: 800; margin-bottom: 10px; text-shadow: 1px 1px 2px #000;">¿CUÁNDO?</h3>
+                        <div id="render-fecha-texto" style="font-size: 1.2rem; font-weight: bold; color: white; text-shadow: 1px 1px 3px #000; line-height: 1.3;"></div>
                     </div>
-                    <img src="" id="render-img3" class="slot-img" style="display: none;" alt="Personaje Derecha">
+                                        <img src="" id="render-img1" class="slot-img" style="display: none; position: absolute; left: -60px; bottom: 85px; top: auto; z-index: 10; max-height: 170px;" alt="Personaje Izquierda">
+                    <img src="" id="render-img3" class="slot-img" style="display: none; position: absolute; right: -60px; bottom: 85px; top: auto; z-index: 10; max-height: 170px;" alt="Personaje Derecha">
+                                    
+                    <div style="padding: 15px 10px; z-index: 3; width: 100%; position: relative;">
+                        <h3 style="color: #ff5e5e; font-family: 'Montserrat', sans-serif; font-size: 1.4rem; font-weight: 900; margin-bottom: 5px; text-shadow: 2px 2px 0px #000, -1px -1px 0px #000, 1px -1px 0px #000, -1px 1px 0px #000;"><i class="fas fa-map-marker-alt"></i> ¿DÓNDE?</h3>
+                        <div id="render-direccion" style="font-size: 1.1rem; color: white; font-weight: bold; line-height: 1.3; text-shadow: 2px 2px 3px #000;"></div>
+                    </div>
                 </div>
-                 <div id="btn-block" style="display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 300px; z-index: 10; margin-top: 25px; opacity: 0; transform: translateY(50px);">
+
+                                 <div id="btn-block" style="display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 300px; z-index: 10; margin-top: -5px; opacity: 0; transform: translateY(50px);">
                     <a href="#" id="render-btn-map" target="_blank" class="action-btn btn-map"><i class="fas fa-map-marker-alt"></i> CÓMO LLEGAR</a>
                     <a href="#" id="render-btn-wa" target="_blank" class="action-btn"><i class="fab fa-whatsapp"></i> CONFIRMAR ASISTENCIA</a>
                     <p id="render-msg-final" style="color: #fff000; font-size: 1.5rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.8); margin-top: 15px; text-align: center; font-weight: bold; -webkit-text-stroke: 0.5px black;"></p>
-                                </div>
+                 </div>
             </div>
+
                         </div> 
                                         <div id="render-esqueleto-xv" style="display: none; width: 100%; flex-direction: column; align-items: center; font-family: 'Cormorant Garamond', serif; color: #333; overflow: visible;">
 
@@ -1334,13 +1537,14 @@
                     <div id="rxv-box-sobres">
                         <p id="rxv-texto-sobres" class="xv-font-main" style="font-size: 1.4rem; line-height: 1.3; padding: 0 5px; letter-spacing: -0.5px; word-break: break-word;">Es la tradición de regalar dinero en efectivo dentro de un sobre al festejado el día del evento.</p>
                     </div>
-                    <div id="rxv-box-regalo" style="display: none; margin-top: 50px;">
-                        <h2 class="xv-font-accent" style="font-size: 2.8rem; margin-bottom: 30px; color: var(--gold);">- Regalo -</h2>
-                        <div style="border: 4px solid var(--gold); border-radius: 50%; width: 100px; height: 100px; display: flex; justify-content: center; align-items: center; margin: 0 auto 20px;">
-                            <i class="fas fa-gift" style="font-size: 3.5rem; color: var(--gold);"></i>
+                                       <div id="rxv-box-regalo" style="display: none; margin-top: 50px;">
+                        <h2 class="xv-font-accent" style="font-size: 2.8rem; margin-bottom: 30px; color: #111111;">- Regalo -</h2>
+                        <div style="border: 4px solid #111111; border-radius: 50%; width: 100px; height: 100px; display: flex; justify-content: center; align-items: center; margin: 0 auto 20px;">
+                            <i class="fas fa-gift" style="font-size: 3.5rem; color: #111111;"></i>
                         </div>
                         <p id="rxv-regalo-texto" class="xv-font-main" style="font-size: 1.4rem; line-height: 1.3; padding: 0 5px; letter-spacing: -0.5px; word-break: break-word;"></p>
                     </div>
+
                     <img id="r-rxv-pie-regalos" style="display:none; margin: 30px auto 0 auto; object-fit: contain;">
                 </div>
 
@@ -1513,20 +1717,23 @@
         const secondaryApp = initializeApp(firebaseConfig, "SecondaryApp");
         const secondaryAuth = getAuth(secondaryApp);
         let targetDate = 0; 
-        const urlParams = new URLSearchParams(window.location.search);
+               const urlParams = new URLSearchParams(window.location.search);
         let isPublic = urlParams.get('public') === 'true';
         let invId = urlParams.get('id');
-        let uid = urlParams.get('uid');
-                const shortV = urlParams.get('v');
+                let uid = urlParams.get('uid');
+        const shortV = urlParams.get('v');
+        const shortI = urlParams.get('i');
         if (shortV && shortV.includes('-')) {
             isPublic = true;
             const primerGuion = shortV.indexOf('-');
             uid = shortV.substring(0, primerGuion);
             invId = shortV.substring(primerGuion + 1);
         }
+        if (shortI) isPublic = true;
 
         const showLoader = () => document.getElementById('loader').style.display = 'flex';
         const hideLoader = () => document.getElementById('loader').style.display = 'none';
+
 
         window.showView = (id) => {
             document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
@@ -1674,9 +1881,34 @@
                     if(document.getElementById('xv-maps-salon')) document.getElementById('xv-maps-salon').value = data.xvMapsSalon || '';
                     if(document.getElementById('xv-dresscode')) document.getElementById('xv-dresscode').value = data.xvDresscode || '';
                                         if(document.getElementById('xv-color-reservado')) document.getElementById('xv-color-reservado').value = data.xvColorReservado || '';
-                    if(document.getElementById('xv-color')) document.getElementById('xv-color').value = data.xvColor || '#e3a5a5';
+                                        if(document.getElementById('xv-color')) document.getElementById('xv-color').value = data.xvColor || '#e3a5a5';
                     if(document.getElementById('xv-color-sec')) document.getElementById('xv-color-sec').value = data.xvColorSec || '#ffffff';
-                    if(document.getElementById('xv-frase')) document.getElementById('xv-frase').value = data.xvFrase || '';                    
+                       if(document.getElementById('xv-color-text')) document.getElementById('xv-color-text').value = data.xvColor || '#e3a5a5';
+                    if(document.getElementById('xv-color-sec-text')) document.getElementById('xv-color-sec-text').value = data.xvColorSec || '#ffffff';
+                    if(document.getElementById('xv-textura')) {
+                        document.getElementById('xv-textura').value = data.xvTextura || '';
+                        if(data.xvTextura) {
+                            document.getElementById('prev-xv-textura').style.display = 'block';
+                            document.getElementById('prev-xv-textura').querySelector('img').src = data.xvTextura;
+                            document.getElementById('btn-xv-textura').style.display = 'none';
+                        } else {
+                            document.getElementById('prev-xv-textura').style.display = 'none';
+                            document.getElementById('btn-xv-textura').style.display = 'inline-block';
+                        }
+                    }
+                                    if(document.getElementById('xv-textura-sec')) {
+                        document.getElementById('xv-textura-sec').value = data.xvTexturaSec || '';
+                        if(data.xvTexturaSec) {
+                            document.getElementById('prev-xv-textura-sec').style.display = 'block';
+                            document.getElementById('prev-xv-textura-sec').querySelector('img').src = data.xvTexturaSec;
+                            document.getElementById('btn-xv-textura-sec').style.display = 'none';
+                        } else {
+                            document.getElementById('prev-xv-textura-sec').style.display = 'none';
+                            document.getElementById('btn-xv-textura-sec').style.display = 'inline-block';
+                        }
+                    }
+ if(document.getElementById('xv-frase')) document.getElementById('xv-frase').value = data.xvFrase || '';                    
+             
                    if(document.getElementById('xv-wa')) document.getElementById('xv-wa').value = data.xvWa || '';
                     if(document.getElementById('xv-musica')) document.getElementById('xv-musica').value = data.xvMusica || '';
                     if(document.getElementById('xv-portada')) document.getElementById('xv-portada').value = data.xvPortada || '';
@@ -1730,10 +1962,19 @@
                     document.getElementById('ev-wa').value = data.wa || '';
                     if(document.getElementById('ev-globos-fondo')) document.getElementById('ev-globos-fondo').value = data.globosFondo || 'si';
                     if(document.getElementById('ev-globos-texto')) document.getElementById('ev-globos-texto').value = data.globosTexto || 'si';
-                    if(document.getElementById('ev-msg-final')) document.getElementById('ev-msg-final').value = data.msgFinal || '';
+                                        if(document.getElementById('ev-msg-final')) document.getElementById('ev-msg-final').value = data.msgFinal || '';
                     if(document.getElementById('ev-tamano-img')) document.getElementById('ev-tamano-img').value = data.tamanoImg || 'normal';
+                    if(document.getElementById('ev-color-nombre')) document.getElementById('ev-color-nombre').value = data.colorNombre || '#fff000';
+                    if(document.getElementById('ev-color-edad')) document.getElementById('ev-color-edad').value = data.colorEdad || '#fff000';
+                    if(document.getElementById('ev-tamano-texto')) document.getElementById('ev-tamano-texto').value = data.tamanoTexto || '1';
                     
-                    document.getElementById('btnSaveTemplate').innerHTML = '<i class="fas fa-save"></i> Guardar Cambios';
+                     if(document.getElementById('ev-fuente-edad')) document.getElementById('ev-fuente-edad').value = data.fuenteEdad || '';
+                    if(document.getElementById('ev-anim-edad')) document.getElementById('ev-anim-edad').value = data.animEdad || '';
+                    if(document.getElementById('ev-tamano-edad')) document.getElementById('ev-tamano-edad').value = data.tamanoEdad || '';
+                    if(document.getElementById('ev-fuente-textos')) document.getElementById('ev-fuente-textos').value = data.fuenteTextos || '';
+                    if(document.getElementById('ev-color-textos')) document.getElementById('ev-color-textos').value = data.colorTextos || '#ffffff';
+                    if(document.getElementById('ev-tamano-textos')) document.getElementById('ev-tamano-textos').value = data.tamanoTextos || '1';
+           document.getElementById('btnSaveTemplate').innerHTML = '<i class="fas fa-save"></i> Guardar Cambios';
                     document.getElementById('user-select').value = 'view-editor';
                     hideLoader();
                     showView('view-editor');
@@ -1743,8 +1984,21 @@
             }
         };
 
-                        // LÓGICA DE ARRANQUE
-        if (isPublic && invId && uid) {
+                                                                       // LÓGICA DE ARRANQUE
+        if (isPublic && shortI) {
+            document.getElementById('body-tag').classList.remove('admin-mode');
+            document.getElementById('body-tag').classList.add('public-mode');
+            document.getElementById('loader-text').innerHTML = 'Cargando datos por favor espere';
+            showLoader();
+            get(ref(db, `short_links/${shortI}`)).then(snap => {
+                if(snap.exists()) {
+                    loadPublicInvitation(snap.val().uid, snap.val().invId);
+                } else {
+                    document.getElementById('loader-text').innerHTML = 'Enlace no válido o caducado';
+                    hideLoader();
+                }
+            });
+        } else if (isPublic && invId && uid) {
             document.getElementById('body-tag').classList.remove('admin-mode');
             document.getElementById('body-tag').classList.add('public-mode');
             // Nuevo texto de carga para vista pública
@@ -1753,6 +2007,7 @@
 
             loadPublicInvitation(uid, invId);
         } else {
+
 
             // Se elimina el showLoader() para no mostrarlo a usuarios sin sesión
             onAuthStateChanged(auth, async (user) => {
@@ -1763,23 +2018,32 @@
                         showView('view-admin');
                         document.getElementById('admin-select').value = 'tab-gestion'; // Reset select
                         loadAdminData();
-                    } else {
+                                       } else {
                         const userRef = await get(ref(db, `users/${user.uid}`));
                         const userData = userRef.val();
 
-                        if (userData && userData.estado === 'bloqueado') {
+                        // NUEVA BARRERA DE SEGURIDAD: Bloquear a los usuarios eliminados de la base de datos
+                        if (!userData) {
                             hideLoader();
-                            Swal.fire('Cuenta Bloqueada', 'Comunícate con el proveedor.', 'error');
+                            Swal.fire('Acceso Restringido', 'Esta cuenta ha sido eliminada por el administrador.', 'error');
                             signOut(auth);
                             return;
                         }
-                                                const nombreUsuario = userData ? userData.nombre : 'Usuario';
+
+                        if (userData.estado === 'bloqueado') {
+                            hideLoader();
+                            Swal.fire('Cuenta Bloqueada', 'Tu cuenta ha sido bloqueada. Comunícate con el proveedor.', 'error');
+                            signOut(auth);
+                            return;
+                        }
+                                                const nombreUsuario = userData.nombre;
                         document.getElementById('loader-text').innerHTML = `Gracias por ser parte de ZonaTecno<span>¡Bienvenido ${nombreUsuario}!</span>`;
                         showLoader();
 
                         
                         // Le damos 2 segundos al usuario para que lea el mensaje de bienvenida
                         setTimeout(() => {
+
                             hideLoader();
                             showView('view-dashboard');
                             document.getElementById('user-select').value = 'view-dashboard'; // Reset select
@@ -1811,7 +2075,7 @@
                 }
             }
         }
-        document.getElementById('btnLogin').onclick = () => {
+                document.getElementById('btnLogin').onclick = () => {
             const email = document.getElementById('login-email').value.trim();
 
             const pass = document.getElementById('login-pass').value;
@@ -1820,7 +2084,17 @@
             showLoader();
             signInWithEmailAndPassword(auth, email, pass).catch(err => {
                 hideLoader();
-                Swal.fire('Error', 'Credenciales incorrectas', 'error');
+                let mensajeError = 'Ocurrió un error al iniciar sesión.';
+                if (err.code === 'auth/user-not-found' || err.code === 'auth/invalid-email') {
+                    mensajeError = 'El correo electrónico no está registrado.';
+                } else if (err.code === 'auth/wrong-password') {
+                    mensajeError = 'La contraseña es incorrecta.';
+                } else if (err.code === 'auth/invalid-credential') {
+                    mensajeError = 'Credenciales inválidas. El correo o la contraseña son incorrectos.';
+                } else if (err.code === 'auth/too-many-requests') {
+                    mensajeError = 'Demasiados intentos fallidos. Por seguridad, intenta más tarde.';
+                }
+                Swal.fire('Acceso Denegado', mensajeError, 'error');
             });
         };
 
@@ -1913,14 +2187,15 @@
                 }
             });
 
-            onValue(ref(db, 'invitations'), (snapshot) => {
+                        onValue(ref(db, 'invitations'), (snapshot) => {
                 const list = document.getElementById('admin-templates-list');
                 list.innerHTML = '';
                 snapshot.forEach(userNode => {
                     const uidStr = userNode.key;
                     userNode.forEach(invNode => {
                         const inv = invNode.val();
-                                                const link = `${window.location.origin}${window.location.pathname}?v=${uidStr}-${invNode.key}`;
+                                                                                                const link = inv.shortCode ? `${window.location.origin}${window.location.pathname}?i=${inv.shortCode}` : `${window.location.origin}${window.location.pathname}?v=${uidStr}-${invNode.key}`;
+
 
                         list.innerHTML += `
                             <div style="background: #f9fafb; padding: 15px; border-radius: 8px; border: 1px solid #e5e7eb; display:flex; justify-content:space-between; align-items:center;">
@@ -2168,9 +2443,19 @@
                 wa: document.getElementById('ev-wa').value,
                                 globosFondo: document.getElementById('ev-globos-fondo') ? document.getElementById('ev-globos-fondo').value : 'si',
                 globosTexto: document.getElementById('ev-globos-texto') ? document.getElementById('ev-globos-texto').value : 'si',
-                msgFinal: document.getElementById('ev-msg-final') ? document.getElementById('ev-msg-final').value : '',
+                                              msgFinal: document.getElementById('ev-msg-final') ? document.getElementById('ev-msg-final').value : '',
                                 tamanoImg: document.getElementById('ev-tamano-img') ? document.getElementById('ev-tamano-img').value : 'normal',
+                colorNombre: document.getElementById('ev-color-nombre') ? document.getElementById('ev-color-nombre').value : '#fff000',
+                colorEdad: document.getElementById('ev-color-edad') ? document.getElementById('ev-color-edad').value : '#fff000',
+                tamanoTexto: document.getElementById('ev-tamano-texto') ? document.getElementById('ev-tamano-texto').value : '1',
+                fuenteEdad: document.getElementById('ev-fuente-edad') ? document.getElementById('ev-fuente-edad').value : '',
+                animEdad: document.getElementById('ev-anim-edad') ? document.getElementById('ev-anim-edad').value : '',
+                tamanoEdad: document.getElementById('ev-tamano-edad') ? document.getElementById('ev-tamano-edad').value : '',
+                fuenteTextos: document.getElementById('ev-fuente-textos') ? document.getElementById('ev-fuente-textos').value : '',
+                colorTextos: document.getElementById('ev-color-textos') ? document.getElementById('ev-color-textos').value : '#ffffff',
+                                tamanoTextos: document.getElementById('ev-tamano-textos') ? document.getElementById('ev-tamano-textos').value : '1',
                 tipo: document.getElementById('ev-tipo') ? document.getElementById('ev-tipo').value : 'infantil',
+
                 xvNombre: document.getElementById('xv-nombre') ? document.getElementById('xv-nombre').value : '',
                   xvNombreNovio: document.getElementById('xv-nombre-novio') ? document.getElementById('xv-nombre-novio').value : '',
                 xvNombreNovia: document.getElementById('xv-nombre-novia') ? document.getElementById('xv-nombre-novia').value : '',
@@ -2189,9 +2474,11 @@
                 xvMapsSalon: document.getElementById('xv-maps-salon') ? document.getElementById('xv-maps-salon').value : '',
                                 xvDresscode: document.getElementById('xv-dresscode') ? document.getElementById('xv-dresscode').value : '',
                                 xvColorReservado: document.getElementById('xv-color-reservado') ? document.getElementById('xv-color-reservado').value : '',
-                xvColor: document.getElementById('xv-color') ? document.getElementById('xv-color').value : '#e3a5a5',
+                                xvColor: document.getElementById('xv-color') ? document.getElementById('xv-color').value : '#e3a5a5',
                 xvColorSec: document.getElementById('xv-color-sec') ? document.getElementById('xv-color-sec').value : '#ffffff',
-                
+                                xvTextura: document.getElementById('xv-textura') ? document.getElementById('xv-textura').value : '',
+                xvTexturaSec: document.getElementById('xv-textura-sec') ? document.getElementById('xv-textura-sec').value : '',
+
                                 xvFrase: document.getElementById('xv-frase') ? document.getElementById('xv-frase').value : '',
 
                 xvWa: document.getElementById('xv-wa') ? document.getElementById('xv-wa').value : '',
@@ -2238,15 +2525,24 @@
                            
                        try {
 
-                if (window.idEdicionActual) {
+                                                if (window.idEdicionActual) {
                     // Si hay un ID guardado, significa que estamos EDITANDO (Actualizar)
                     await update(ref(db, `invitations/${auth.currentUser.uid}/${window.idEdicionActual}`), data);
                     Swal.fire('¡Actualizada!', 'Los cambios fueron guardados con éxito', 'success');
                 } else {
                     // Si no hay ID, es una NUEVA invitación
-                    await push(ref(db, 'invitations/' + auth.currentUser.uid), data);
-                    Swal.fire('¡Éxito!', 'Invitación generada mágicamente', 'success');
+                    const shortCode = Math.random().toString(36).substring(2, 7).toUpperCase();
+                    data.shortCode = shortCode;
+                    const newInvRef = push(ref(db, 'invitations/' + auth.currentUser.uid));
+                    await set(newInvRef, data);
+                    // Guardamos el "atajo" en Firebase
+                    await set(ref(db, `short_links/${shortCode}`), {
+                        uid: auth.currentUser.uid,
+                        invId: newInvRef.key
+                    });
+                                        Swal.fire('¡Éxito!', 'Invitación generada mágicamente', 'success');
                 }
+
                 btn.innerHTML = '<i class="fas fa-magic"></i> Generar Invitación Mágica'; btn.disabled = false;
                 volverMenuUsuario();
             } catch (error) {
@@ -2256,13 +2552,13 @@
 
         };
 
-                       function loadMyInvitations(uid) {
+                                             function loadMyInvitations(uid) {
             onValue(ref(db, 'invitations/' + uid), (snapshot) => {
                 const list = document.getElementById('invitations-list');
                 list.innerHTML = '';
                 snapshot.forEach(child => {
                     const data = child.val();
-                                       const link = `${window.location.origin}${window.location.pathname}?v=${uid}-${child.key}`;
+                                                                              const link = data.shortCode ? `${window.location.origin}${window.location.pathname}?i=${data.shortCode}` : `${window.location.origin}${window.location.pathname}?v=${uid}-${child.key}`;
 
                     
                                         // Lógica para formatear la fecha
@@ -2377,10 +2673,26 @@
                     document.querySelectorAll('#render-esqueleto-boda .fa-rings').forEach(el => el.style.display = 'none');
                 }
                                      
-                                                                document.documentElement.style.setProperty('--xv-color', data.xvColor || '#e3a5a5');
-                const hexSec = data.xvColorSec || '#ffffff';
+                                                                                                                                                                                                document.documentElement.style.setProperty('--xv-color', data.xvColor || '#e3a5a5');
+                                const hexSec = data.xvColorSec || '#ffffff';
                 let r = parseInt(hexSec.slice(1, 3), 16) || 255, g = parseInt(hexSec.slice(3, 5), 16) || 255, b = parseInt(hexSec.slice(5, 7), 16) || 255;
-                document.documentElement.style.setProperty('--xv-color-sec', `rgba(${r}, ${g}, ${b}, 0.95)`);
+                document.documentElement.style.setProperty('--xv-color-sec', `rgba(${r}, ${g}, ${b}, 0.90)`);
+
+                                if (data.xvTextura) {
+                    document.querySelectorAll('.xv-color-bg').forEach(el => {
+                        el.style.backgroundImage = `url('${data.xvTextura}')`;
+                        el.style.backgroundBlendMode = 'overlay';
+                    });
+                }
+                if (data.xvTexturaSec) {
+                    document.querySelectorAll('div[style*="rgba(255, 255, 255, 0.85)"]').forEach(el => {
+                        el.style.backgroundImage = `linear-gradient(var(--xv-color-sec), var(--xv-color-sec)), url('${data.xvTexturaSec}')`;
+                        el.style.backgroundBlendMode = 'overlay';
+                        el.style.backgroundSize = 'cover';
+                        el.style.backgroundPosition = 'center';
+                    });
+                }
+
                 
                 // 1. Modificar el Loader para que parezca carta abriéndose con el color seleccionado
 
@@ -2711,12 +3023,58 @@
                     document.querySelectorAll('#render-esqueleto-xv .xv-reveal').forEach(el => observer.observe(el));
                 }, 100);
                 
-            } else {
+                                              } else {
 
                 // RENDERIZADO INFANTIL NORMAL
-                if(data.fecha) {
+                document.getElementById('public-view').style.fontFamily = "'Montserrat', sans-serif";
+                
+                // Aplicar fuente, color y escala personalizada a títulos
+                const txtScale = data.tamanoTexto ? parseFloat(data.tamanoTexto) : 1;
+                
+                             const renderNombre = document.getElementById('render-nombre');
+                renderNombre.style.fontFamily = data.fuente;
+                if(data.colorNombre) { renderNombre.style.color = data.colorNombre; }
+                renderNombre.style.fontSize = (2.5 * txtScale) + 'rem';
+                
+                                const ageContainer = document.querySelector('#age-number-anim div');
+                if(ageContainer) {
+                    ageContainer.style.fontFamily = data.fuenteEdad || data.fuente;
+                    if(data.colorEdad) { ageContainer.style.color = data.colorEdad; }
+                    const txtScaleEdad = data.tamanoEdad ? parseFloat(data.tamanoEdad) : txtScale;
+                    ageContainer.style.fontSize = (4.0 * txtScaleEdad) + 'rem';
+                    if(data.animEdad) { ageContainer.className = data.animEdad; }
+                }
+   
+                const txtScaleDesc = data.tamanoTextos ? parseFloat(data.tamanoTextos) : 1;
+                const txtFontDesc = data.fuenteTextos || data.fuente;
+                const txtColorDesc = data.colorTextos || '#ffffff';
+
+                document.getElementById('missing-text').style.fontFamily = txtFontDesc;
+                document.getElementById('missing-text').style.color = txtColorDesc;
+                document.getElementById('missing-text').style.fontSize = (1.5 * txtScaleDesc) + 'rem';
+                
+                const boxCuando = document.querySelector('#section-details h3');
+                if(boxCuando) { boxCuando.style.fontFamily = txtFontDesc; boxCuando.style.fontSize = (1.3 * txtScaleDesc) + 'rem'; }
+                const boxDonde = document.querySelectorAll('#section-details h3')[1];
+                if(boxDonde) { boxDonde.style.fontFamily = txtFontDesc; boxDonde.style.fontSize = (1.4 * txtScaleDesc) + 'rem'; }
+                
+                const textFecha = document.getElementById('render-fecha-texto');
+                if(textFecha) { textFecha.style.fontFamily = txtFontDesc; textFecha.style.color = txtColorDesc; textFecha.style.fontSize = (1.2 * txtScaleDesc) + 'rem'; }
+                
+                const textDir = document.getElementById('render-direccion');
+                if(textDir) { textDir.style.fontFamily = txtFontDesc; textDir.style.color = txtColorDesc; textDir.style.fontSize = (1.1 * txtScaleDesc) + 'rem'; }
+
+                               if(data.fecha) {
+
+
                     const eventDate = new Date(data.fecha);
-                    document.getElementById('render-fecha-texto').innerText = eventDate.toLocaleString('es-MX', { weekday:'long', year:'numeric', month:'long', day:'numeric', hour:'2-digit', minute:'2-digit'});
+                    const diaSemana = eventDate.toLocaleDateString('es-MX', { weekday: 'long' }).toUpperCase();
+                    const diaNum = eventDate.getDate();
+                    const mes = eventDate.toLocaleDateString('es-MX', { month: 'long' }).toUpperCase();
+                    const anio = eventDate.getFullYear();
+                    const hora = eventDate.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit', hour12: true }).toUpperCase();
+                    
+                    document.getElementById('render-fecha-texto').innerHTML = `${diaSemana},<br>${diaNum} DE ${mes}<br>DE ${anio},<br><span style="color:#fff000; font-size:1.3rem;">${hora}</span>`;
                     targetDate = eventDate.getTime(); setInterval(updateCountdown, 1000);
                 }
                 
@@ -2839,8 +3197,11 @@
             });
         }
 
-                      window.startExperience = () => {
+                                                          window.startExperience = () => {
+          const overlay = document.getElementById('start-overlay');
+if (overlay.classList.contains('opened')) return;            
             // 1. Iniciar animación de apertura del sobre
+
             document.getElementById('start-overlay').classList.add('opened');
             
             // Iniciar audio
@@ -2863,7 +3224,7 @@
             // Revelar el contenido principal
             document.getElementById('main-content').style.opacity = '1';
 
-                        // Si es Boda, XV Años o Personalizado, hacemos scroll a la portada y detenemos lo infantil
+                           // Si es Boda, XV Años o Personalizado, hacemos scroll a la portada y detenemos lo infantil
             if (window.invConfigData && (window.invConfigData.tipo === 'xv_anos' || window.invConfigData.tipo === 'boda' || window.invConfigData.tipo === 'personalizado')) {
                 setTimeout(() => {
                     const selector = (window.invConfigData.tipo === 'boda' || window.invConfigData.tipo === 'personalizado') ? '#render-esqueleto-boda .xv-section' : '#render-esqueleto-xv .xv-section';
@@ -2898,19 +3259,20 @@
                 }, 500);
                 return; // Corta la función para no animar globos
             }
-                                           
+                                 
             
             // 2 y 3. Controlar animación de globos TE INVITO (Solo para Infantil)
             const skipBalloons = (window.invConfigData && window.invConfigData.globosTexto === 'no');
 
             
-            if (!skipBalloons) {
+                      if (!skipBalloons) {
                 createBalloons();
-                const balloons = document.querySelectorAll('.letter-balloon');
+                const balloons = document.querySelectorAll('#section-invite .letter-balloon');
                 balloons.forEach(b => b.classList.add('pop-balloon-anim'));
                 
                 setTimeout(() => {
                     balloons.forEach(b => b.classList.add('explode-all'));
+
                     setTimeout(() => {
                         autoScroll('section-countdown'); 
                         document.getElementById('section-invite').style.display = 'none'; 
@@ -2948,36 +3310,71 @@
                 // Ya no forzamos que vibre porque el sistema ya le aplicó la clase de animación elegida (Ej. Neón, Dorado, etc.)
             }, nameDelay);
 
-                        // 5. Mostrar Años (Secuencia CUMPLO animada)
+                        // 5. Mostrar Años (Secuencia CUMPLO y Conteo animada)
             setTimeout(() => {
                 const ageSection = document.getElementById('section-age');
                 ageSection.style.display = 'flex'; 
                 autoScroll('section-age'); 
 
-                const cumploLetters = document.querySelectorAll('.b-letter-cumplo');
-                cumploLetters.forEach((l, idx) => {
-                    l.style.animationDelay = (idx * 0.1) + 's';
-                    l.classList.add('show-cumplo');
-                });
-
+                const cumploText = document.getElementById('cumplo-text');
+                cumploText.style.opacity = '1';
+                const cumploLetters = document.querySelectorAll('#cumplo-text .letter-balloon');
+                
+                              // Espera inicial para que se acomode
                 setTimeout(() => {
-                    cumploLetters.forEach(l => l.classList.add('explode'));
+                    // Globos explotan como "Te invito"
+                    cumploLetters.forEach((l, idx) => {
+                        l.style.animationDelay = (idx * 0.35) + 's';
+                        l.classList.add('pop-balloon-anim');
+                    });
+                                                                            
                     setTimeout(() => {
-                        document.getElementById('cumplo-text').style.display = 'none';
-                           document.getElementById('age-number-anim').classList.add('zoom-in-effect');
-                    }, 200);
-                }, 2000); 
+                        cumploLetters.forEach(l => {
+                            l.style.animationDelay = '0s'; // Reseteamos el reloj para que la explosión sea limpia y no se corte
+                            l.classList.add('explode-all');
+                        });
+
+                        setTimeout(() => {
+                            cumploText.style.display = 'none';
+
+                            // Iniciar conteo de globos
+                            const targetAge = parseInt(window.invConfigData.edad) || 1;
+                            let currentCount = 1;
+                            const countingContainer = document.getElementById('counting-balloons');
+                            countingContainer.style.display = 'flex';
+                            
+                            const countInterval = setInterval(() => {
+                                if (currentCount <= targetAge) {
+                                    countingContainer.innerHTML = `<div class="letter-balloon pop-balloon-anim lb-${(currentCount % 4) + 1}" style="width: 60px; height: 75px; font-size: 2.2rem; transform: scale(1); opacity: 1;">${currentCount}</div>`;
+                                    const currentBalloon = countingContainer.children[0];
+                                    
+                                    setTimeout(() => {
+                                        currentBalloon.classList.add('explode-all');
+                                    }, 600); // Tiempo antes de explotar el globo del número
+                                    currentCount++;
+                                                                } else {
+                                    clearInterval(countInterval);
+                                    countingContainer.style.display = 'none';
+                                    document.getElementById('age-number-anim').classList.add('zoom-in-effect');
+                                    
+                                    // 6. Mostrar Detalles finales y Botones (Espera dinámicamente)
+                                    setTimeout(() => {
+                                        autoScroll('section-details');
+                                        document.getElementById('section-details').classList.add('fade-in-up');
+                                        setTimeout(() => { document.getElementById('btn-block').classList.add('fade-in-up'); }, 800);
+                                    }, 1500);
+                                }
+                            
+                                                        }, 1000); // Ritmo de aparición de cada globo
+
+                        }, 400);
+                    }, 9500); // Esperar que los de cumplo revienten
+                }, 500); // Tiempo que se queda estático
+
             }, skipBalloons ? 4500 : 11500);
 
-
-            // 6. Mostrar Detalles finales y Botones
-            setTimeout(() => {
-                autoScroll('section-details');
-                document.getElementById('section-details').classList.add('fade-in-up');
-                setTimeout(() => { document.getElementById('btn-block').classList.add('fade-in-up'); }, 800);
-            }, skipBalloons ? 6000 : 13000);
         };
-                                            window.subirACloudinary = async (fileInput, inputId, resourceType) => {
+             window.subirACloudinary = async (fileInput, inputId, resourceType) => {
             const file = fileInput.files[0];
             if (!file) return;
 
@@ -3043,3 +3440,4 @@
     </script>
 </body>
     </html>
+
